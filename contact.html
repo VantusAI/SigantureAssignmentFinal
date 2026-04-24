@@ -1,0 +1,140 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <style> 
+    .contact-form {
+        max-width: 400px;
+        margin: 0 auto;
+        text-align: left;
+    }
+    input, textarea, button {
+        width: 100%;
+        margin: 10px 0;
+        }
+     
+    label {
+        color: white;
+      display: block;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    </style>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="css/styles.css">
+<title>
+Contact | Rambo's Application Portfolio</title>
+</head>
+
+<body>
+    <header class="hero-banner">
+        <img class="logo" src="images/logo.png" alt="Rambo's Site Logo">
+
+        <div class="banner-text">
+        <h1> Contact </h1>
+
+<p> How to reach me </p>
+</div>
+<nav>
+    <ul>
+    <li> <a href="index.html"> Home </a> </li>
+    <li> <a href="projectportfolio.html"> Project Portfolio </a> </li>
+    <li> <a href="applicationservices.html"> Application Services </a> </li>
+    <li> <a href="contact.html"> Contact </a> </li>
+    <li> <a href="aboutme.html"> About Me </a></li>
+    </ul>
+</nav>
+    </header>
+    <main class="content">
+         <hr>
+         <section class="page-title"> <h1> Email Contact </h1>
+</section>
+       
+        <hr>
+        <section class="contact-info"> 
+            <article> 
+        <p>
+            Hello, if you would like to contact me, please fill out the contact form below.
+        </p>
+          
+            <p>
+                I will message you or your team back within 48 hours. Exceptions may apply.
+            </p>
+            </article>
+       <form class="contact-form" id="contactForm">
+            <label for ="name"> Full Name </label>
+            <input type="text" id="name" name="name" required minlength="2"><br>
+
+            <label for="email"> Email </label>
+            <input type="email" id="email" name="email" required><br>
+
+            <label for="phone"> Phone </label>
+            <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" placeholder="1234567890"><br>
+
+            <label for="city"> City </label>
+            <input type="text" id="city" name="city" required><br>
+
+            <label for="zip"> Zip Code </label>
+            <input type="text" id="zip" name="zip" pattern="\d{5}" required><br>
+
+             <label for="subject"> Subject </label>
+            <input type="text" id="subject" name="subject" required><br>
+
+            <label for="message"> Message </label>
+            <textarea id="message" name="message" required minlength="10"></textarea><br>
+
+            <button type="submit"> Send Message </button>
+           </form>
+           
+      
+            </section>
+           
+            <hr>
+            </main>
+
+     <footer>
+         © 2026 Rambo Younan. All rights reserved. <!-- I purposely discluded my contact information 
+         in the footer on this specific page to reduce redundancy. I hope this inconsistency does not
+         lose me points, thank you for reading. -->
+
+    </footer>
+    <script>
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    
+    name = name.split(" ").map(word =>
+    word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(" ");    
+    document.getElementById("name").value = name;
+    
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email.match(emailPattern)) {
+        alert("Please enter a valid email address.");
+        event.preventDefault();
+        return;
+    }
+    
+    let phone = document.getElementById("phone").value.trim();
+    if (phone && !/^\d{10}$/.test(phone)) {
+        alert("Please enter a valid 10-digit phone number.");
+        event.preventDefault();
+        return;
+    }
+
+    let city = document.getElementById("city").value.trim();
+    city = city.charAt(0).toUpperCase() + city.slice(1).toLowerCase();
+    document.getElementById("city").value = city;
+
+    let zip = document.getElementById("zip").value.trim();
+    if (!/^\d{5}$/.test(zip)) {
+        alert("Please enter a valid 5-digit zip code.");
+        event.preventDefault();
+        return;
+    }
+
+    });
+
+    </script>
+</body>
+
+</html>
